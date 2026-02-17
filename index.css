@@ -1,0 +1,412 @@
+/* ============================================
+   SAVORELLE — LUXURY ANIMATION SYSTEM
+   Zero-dependency, GPU-accelerated, 60fps
+   ============================================ */
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== SPLASH SCREEN ANIMATIONS ===== */
+
+.splash-brand-in {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+    animation: splashReveal 5s cubic-bezier(0.33, 1, 0.68, 1) 0.6s forwards;
+}
+
+.splash-tagline-in {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+    animation: splashReveal 3s cubic-bezier(0.33, 1, 0.68, 1) 2.5s forwards;
+}
+
+@keyframes splashReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ===== HERO — ON-LOAD ANIMATIONS ===== */
+
+/* When hero-paused is present, all animations are frozen in their initial
+   (invisible) state. Removing the class lets them play naturally.
+   This is how the splash intro connects to the homepage seamlessly. */
+.hero-paused {
+    animation-play-state: paused !important;
+}
+
+.hero-paused path {
+    animation-play-state: paused !important;
+}
+
+
+/* Mask-based line reveal (clip-path + translate) */
+.hero-line {
+    display: block;
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: heroLineReveal 1s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+@keyframes heroLineReveal {
+    to {
+        clip-path: inset(0 0 -10% 0);
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-line-1 {
+    animation-delay: 0.2s;
+}
+
+.hero-line-2 {
+    animation-delay: 0.36s;
+}
+
+.hero-line-3 {
+    animation-delay: 0.52s;
+}
+
+/* Hero paragraph + CTA fade up */
+.hero-fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: heroFadeUp 0.85s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+@keyframes heroFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-fade-up-1 {
+    animation-delay: 0.65s;
+}
+
+.hero-fade-up-2 {
+    animation-delay: 0.78s;
+}
+
+.hero-fade-up-3 {
+    animation-delay: 0.91s;
+}
+
+.hero-fade-up-4 {
+    animation-delay: 1.04s;
+}
+
+/* Hero image — scale-down depth reveal */
+.hero-image-reveal {
+    opacity: 0;
+    transform: scale(1.06);
+    animation: heroImageReveal 1.2s cubic-bezier(0.33, 1, 0.68, 1) 0.3s forwards;
+}
+
+@keyframes heroImageReveal {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Decorative arrow SVG path draw */
+.hero-path-draw path {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: pathDraw 1.6s cubic-bezier(0.33, 1, 0.68, 1) 1s forwards;
+}
+
+@keyframes pathDraw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.hero-path-draw {
+    opacity: 0;
+    animation: simpleFade 0.5s cubic-bezier(0.33, 1, 0.68, 1) 1s forwards;
+}
+
+/* Floating tag slide-in */
+.hero-tag-reveal {
+    opacity: 0;
+    transform: translateY(18px) translateX(8px);
+    animation: heroTagReveal 0.85s cubic-bezier(0.33, 1, 0.68, 1) 1.2s forwards;
+}
+
+@keyframes heroTagReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) translateX(0);
+    }
+}
+
+/* ===== HEADER — ENTRANCE ===== */
+
+.header-entrance {
+    opacity: 0;
+    transform: translateY(-100%);
+    animation: headerSlideDown 0.75s cubic-bezier(0.33, 1, 0.68, 1) 0.1s forwards;
+}
+
+@keyframes headerSlideDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== UTILITY KEYFRAMES ===== */
+
+@keyframes simpleFade {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slow ambient zoom for background images */
+@keyframes ambientZoom {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.06);
+    }
+}
+
+.ambient-zoom {
+    animation: ambientZoom 18s ease-in-out infinite alternate;
+}
+
+/* ===== NAVIGATION LINK UNDERLINE ===== */
+
+.nav-link-luxury {
+    position: relative;
+}
+
+.nav-link-luxury::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: #f27405;
+    transition: width 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.nav-link-luxury:hover::after {
+    width: 100%;
+}
+
+/* ===== BUTTON LUXURY HOVER ===== */
+
+.btn-luxury {
+    position: relative;
+    transition:
+        transform 0.4s cubic-bezier(0.33, 1, 0.68, 1),
+        box-shadow 0.4s cubic-bezier(0.33, 1, 0.68, 1),
+        background-color 0.3s ease;
+}
+
+.btn-luxury:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 16px 40px -10px rgba(242, 116, 5, 0.3);
+}
+
+.btn-luxury:active {
+    transform: translateY(0) scale(0.98);
+    transition-duration: 0.12s;
+}
+
+/* ===== CARD 3D TILT BASE ===== */
+
+.tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.tilt-card:hover {
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Menu Card Tilt + Float ── */
+
+.menu-card-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle floating idle — only enabled after entrance settles */
+.menu-card-float {
+    animation: menuCardFloat 6s ease-in-out infinite;
+}
+
+@keyframes menuCardFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* ===== CARD HOVER LIFT ===== */
+
+.card-lift {
+    transition: transform 0.45s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== IMAGE HOVER ZOOM ===== */
+
+.img-luxury-zoom {
+    transition: transform 0.65s cubic-bezier(0.33, 1, 0.68, 1), filter 0.65s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.group:hover .img-luxury-zoom {
+    transform: scale(1.04);
+}
+
+/* Grayscale-to-color reveal for chefs */
+.img-grayscale-luxury {
+    filter: grayscale(100%);
+    transition: filter 0.65s cubic-bezier(0.33, 1, 0.68, 1), transform 0.65s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.group:hover .img-grayscale-luxury {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+/* ===== FORM FIELD FOCUS ===== */
+
+.form-field-luxury {
+    transition:
+        border-color 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+        box-shadow 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+        transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.form-field-luxury:focus {
+    border-color: #f27405 !important;
+    box-shadow: 0 0 0 3px rgba(242, 116, 5, 0.08);
+    transform: scale(1.005);
+}
+
+/* ===== ICON MICRO-INTERACTION ===== */
+
+.icon-hover-lift {
+    transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.group:hover .icon-hover-lift {
+    transform: scale(1.08) rotate(2deg);
+}
+
+/* ===== SOCIAL LINK HOVER ===== */
+
+.social-link-luxury {
+    transition:
+        transform 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.social-link-luxury:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* ===== NAVIGATION BUTTON HOVER ===== */
+
+.nav-btn-luxury {
+    transition:
+        transform 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.nav-btn-luxury:hover {
+    transform: scale(1.06);
+}
+
+.nav-btn-luxury:active {
+    transform: scale(0.94);
+    transition-duration: 0.1s;
+}
+
+/* ===== TESTIMONIAL CARD HOVER ===== */
+
+.testimonial-card-hover {
+    transition:
+        transform 0.45s cubic-bezier(0.33, 1, 0.68, 1),
+        background-color 0.35s ease,
+        box-shadow 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.testimonial-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== GRADIENT OVERLAY ANIMATE ===== */
+
+.gradient-overlay-animate {
+    transition: opacity 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ===== LUXURY DINING — CARD REVEAL SYSTEM ===== */
+
+/* Initial state: hidden */
+.luxury-card-reveal {
+    opacity: 0;
+    filter: blur(5px);
+    transition:
+        opacity 0.75s cubic-bezier(0.33, 1, 0.68, 1),
+        transform 0.75s cubic-bezier(0.33, 1, 0.68, 1),
+        filter 0.75s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Revealed state */
+.luxury-card-reveal.luxury-card-visible {
+    opacity: 1;
+    filter: blur(0px);
+}
+
+/* Subtle floating idle animation */
+.luxury-card-base {
+    transition:
+        transform 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+        box-shadow 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+    animation: luxuryFloat 7s ease-in-out infinite;
+}
+
+@keyframes luxuryFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}

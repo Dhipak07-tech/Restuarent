@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savorelle | Where Taste Meets Elegance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#f27405',
+            'dark-bg': '#0a0a0a',
+            'card-bg': '#121212',
+            'text-muted': '#a0a0a0',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            '5xl': '2.5rem',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ===== DEFAULT (DARK) THEME ===== */
+    body {
+      background-color: #0a0a0a;
+      color: white;
+      overflow-x: hidden;
+      transition: background-color 0.5s cubic-bezier(0.33, 1, 0.68, 1),
+        color 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .textured-bg {
+      background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ===== LIGHT MODE OVERRIDES ===== */
+    html.light-mode body {
+      background-color: #f8f5f0;
+      color: #1a1a1a;
+    }
+
+    /* Section backgrounds */
+    html.light-mode .bg-dark-bg {
+      background-color: #f0ebe4 !important;
+    }
+
+    html.light-mode .bg-dark-bg\/90 {
+      background-color: rgba(248, 245, 240, 0.92) !important;
+    }
+
+    /* Card backgrounds */
+    html.light-mode .bg-card-bg {
+      background-color: #ffffff !important;
+    }
+
+    /* Text color overrides */
+    html.light-mode .text-white {
+      color: #1a1a1a !important;
+    }
+
+    html.light-mode .text-white\/80 {
+      color: rgba(26, 26, 26, 0.7) !important;
+    }
+
+    html.light-mode .text-white\/70 {
+      color: rgba(26, 26, 26, 0.6) !important;
+    }
+
+    html.light-mode .text-white\/60 {
+      color: rgba(26, 26, 26, 0.5) !important;
+    }
+
+    html.light-mode .text-white\/50 {
+      color: rgba(26, 26, 26, 0.45) !important;
+    }
+
+    html.light-mode .text-white\/40 {
+      color: rgba(26, 26, 26, 0.35) !important;
+    }
+
+    html.light-mode .text-white\/30 {
+      color: rgba(26, 26, 26, 0.25) !important;
+    }
+
+    html.light-mode .text-white\/20 {
+      color: rgba(26, 26, 26, 0.18) !important;
+    }
+
+    html.light-mode .text-text-muted {
+      color: #666666 !important;
+    }
+
+    /* Borders */
+    html.light-mode .border-white\/5 {
+      border-color: rgba(0, 0, 0, 0.06) !important;
+    }
+
+    html.light-mode .border-white\/10 {
+      border-color: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    /* Background overlays */
+    html.light-mode .bg-white\/5 {
+      background-color: rgba(0, 0, 0, 0.04) !important;
+    }
+
+    html.light-mode .bg-white\/10 {
+      background-color: rgba(0, 0, 0, 0.06) !important;
+    }
+
+    html.light-mode .bg-white\/3 {
+      background-color: rgba(0, 0, 0, 0.02) !important;
+    }
+
+    html.light-mode .bg-black\/20 {
+      background-color: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    /* Glass card in light mode */
+    html.light-mode .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Textured background in light mode */
+    html.light-mode .textured-bg {
+      background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+    }
+
+    /* Selection color in light mode */
+    html.light-mode .selection\:text-white::selection {
+      color: white !important;
+    }
+
+    /* All transitions smooth between modes */
+    html.light-mode *,
+    html.light-mode *::before,
+    html.light-mode *::after {
+      transition-property: background-color, color, border-color, box-shadow, opacity, transform;
+      transition-duration: 0.4s;
+      transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
